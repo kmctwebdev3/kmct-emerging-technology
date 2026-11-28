@@ -1,0 +1,546 @@
+@import './variables.scss';
+
+// ==============================================================================
+// Cognify Theme Payload Admin Overrides (Developer Controlled)
+// ==============================================================================
+
+:root {
+  --font-body: #{$ki2c-font-family};
+  --font-headline: #{$ki2c-font-family};
+  
+  // Custom KI2C Cognify Theme Tokens
+  --ki2c-dark: #{$ki2c-brand-dark};
+  --ki2c-accent-blue: #{$ki2c-brand-accent-blue};
+  --ki2c-accent-green: #{$ki2c-brand-accent-green};
+  --ki2c-accent-pink: #{$ki2c-brand-accent-pink};
+}
+
+// Light Mode Payload Overrides (Cognify Palette)
+[data-theme='light'] {
+  --theme-bg: #{$ki2c-light-bg};
+  --theme-elevation-50: #{$ki2c-light-surface};
+  --theme-elevation-100: #{$ki2c-light-pill-bg};
+  --theme-elevation-150: #{$ki2c-light-border};
+  --theme-elevation-200: #D1D5DB;
+  --theme-elevation-300: #9CA3AF;
+  --theme-text: #{$ki2c-light-text-main};
+  --theme-elevation-800: #{$ki2c-light-text-sub};
+  --theme-elevation-900: #{$ki2c-light-text-main};
+  --theme-border: #{$ki2c-light-border};
+  --theme-success-500: #{$ki2c-status-green};
+  --theme-warning-500: #{$ki2c-status-warning};
+  --theme-error-500: #{$ki2c-status-error};
+}
+
+// Dark Mode Payload Overrides (Cognify Dark Palette)
+[data-theme='dark'] {
+  --theme-bg: #{$ki2c-dark-bg};
+  --theme-elevation-50: #{$ki2c-dark-surface};
+  --theme-elevation-100: #{$ki2c-dark-pill-bg};
+  --theme-elevation-150: #{$ki2c-dark-border};
+  --theme-elevation-200: #374151;
+  --theme-elevation-300: #4B5563;
+  --theme-text: #{$ki2c-dark-text-main};
+  --theme-elevation-800: #{$ki2c-dark-text-sub};
+  --theme-elevation-900: #FFFFFF;
+  --theme-border: #{$ki2c-dark-border};
+  --theme-success-500: #{$ki2c-status-green};
+  --theme-warning-500: #{$ki2c-status-warning};
+  --theme-error-500: #{$ki2c-status-error};
+}
+
+// Global Template Customizations
+.payload-default-template,
+.template-default {
+  font-family: $ki2c-font-family;
+  background-color: var(--theme-bg);
+}
+
+// Logo & Icon Component Class Styling (No Inline Styles)
+.ki2c-admin-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  .ki2c-logo-svg {
+    height: 36px;
+    width: auto;
+    max-height: 100%;
+    display: block;
+  }
+}
+
+.ki2c-admin-icon {
+  display: inline-flex;
+  align-items: center;
+
+  .ki2c-icon-svg {
+    width: 28px;
+    height: 28px;
+    border-radius: $ki2c-radius-sm;
+    display: block;
+  }
+}
+
+// Navigation Header Styling (Cognify Style)
+.nav__header {
+  border-bottom: 1px solid var(--theme-border);
+  padding-bottom: 0.75rem;
+}
+
+// Cognify Dashboard Overview Card Styling
+.ki2c-dashboard-welcome {
+  margin-bottom: 2rem;
+
+  .ki2c-welcome-card {
+    background: var(--theme-elevation-50);
+    border: 1px solid var(--theme-border);
+    border-radius: $ki2c-radius-lg;
+    padding: 2rem 2.25rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+    margin-bottom: 1.5rem;
+  }
+
+  .ki2c-welcome-header {
+    max-width: 720px;
+  }
+
+  .ki2c-welcome-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--theme-text);
+    background: var(--theme-elevation-100);
+    padding: 0.35rem 0.85rem;
+    border-radius: $ki2c-radius-pill;
+    margin-bottom: 1rem;
+  }
+
+  .ki2c-welcome-title {
+    font-size: 1.85rem;
+    font-weight: 800;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.03em;
+    color: var(--theme-text);
+  }
+
+  .ki2c-welcome-subtitle {
+    font-size: 0.975rem;
+    line-height: 1.55;
+    color: var(--theme-elevation-800);
+    margin: 0 0 1.75rem 0;
+  }
+
+  .ki2c-quick-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .ki2c-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: $ki2c-radius-pill;
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &.ki2c-btn-dark {
+      color: #FFFFFF;
+      background: $ki2c-brand-dark;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+      &:hover {
+        background: $ki2c-brand-dark-hover;
+        transform: translateY(-1px);
+      }
+    }
+
+    &.ki2c-btn-pill {
+      color: var(--theme-text);
+      background: var(--theme-elevation-100);
+      border: 1px solid var(--theme-border);
+
+      &:hover {
+        background: var(--theme-elevation-150);
+        transform: translateY(-1px);
+      }
+    }
+  }
+
+  .ki2c-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: var(--theme-text);
+    background: var(--theme-elevation-100);
+    border-radius: $ki2c-radius-pill;
+    margin-left: auto;
+  }
+
+  .ki2c-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $ki2c-brand-accent-green;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+  }
+}
+
+// Cognify Stat Cards Grid
+.ki2c-cognify-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+
+  .ki2c-stat-card {
+    background: var(--theme-elevation-50);
+    border: 1px solid var(--theme-border);
+    border-radius: $ki2c-radius-lg;
+    padding: 1.5rem;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  .ki2c-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .ki2c-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+
+    &.ki2c-icon-green {
+      background: rgba(16, 185, 129, 0.12);
+      color: $ki2c-brand-accent-green;
+    }
+
+    &.ki2c-icon-blue {
+      background: rgba(37, 99, 235, 0.12);
+      color: $ki2c-brand-accent-blue;
+    }
+
+    &.ki2c-icon-pink {
+      background: rgba(255, 46, 147, 0.12);
+      color: $ki2c-brand-accent-pink;
+    }
+
+    &.ki2c-icon-amber {
+      background: rgba(245, 158, 11, 0.12);
+      color: #d97706;
+    }
+
+    &.ki2c-icon-purple {
+      background: rgba(147, 51, 234, 0.12);
+      color: #9333ea;
+    }
+  }
+
+  .ki2c-stat-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--theme-elevation-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--theme-elevation-800);
+  }
+
+  .ki2c-stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--theme-elevation-800);
+    margin-bottom: 0.25rem;
+  }
+
+  .ki2c-stat-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--theme-text);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .ki2c-stat-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ki2c-tag-pill {
+    font-size: 0.725rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: $ki2c-radius-pill;
+
+    &.ki2c-tag-green {
+      color: $ki2c-brand-accent-green;
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    &.ki2c-tag-blue {
+      color: $ki2c-brand-accent-blue;
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    &.ki2c-tag-pink {
+      color: $ki2c-brand-accent-pink;
+      background: rgba(255, 46, 147, 0.1);
+    }
+
+    &.ki2c-tag-amber {
+      color: #d97706;
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    &.ki2c-tag-purple {
+      color: #9333ea;
+      background: rgba(147, 51, 234, 0.1);
+    }
+  }
+
+  .ki2c-stat-subtext {
+    font-size: 0.775rem;
+    color: var(--theme-elevation-800);
+  }
+}
+
+// Live Preview Container & Cognify Auth Page Styles
+.ki2c-preview-container {
+  padding: 2rem;
+  font-family: $ki2c-font-family;
+}
+
+.ki2c-preview-header {
+  background: $ki2c-brand-dark;
+  color: #FFFFFF;
+  padding: 1rem 1.5rem;
+  border-radius: $ki2c-radius-md;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ki2c-preview-status-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: $ki2c-brand-accent-green;
+  letter-spacing: 0.05em;
+}
+
+.ki2c-preview-title {
+  margin: 0.25rem 0 0 0;
+  font-size: 1.25rem;
+  color: #FFFFFF;
+}
+
+.ki2c-preview-user-info {
+  font-size: 0.85rem;
+  color: #9CA3AF;
+}
+
+.ki2c-preview-body {
+  background: var(--theme-elevation-50);
+  border: 1px solid var(--theme-border);
+  border-radius: $ki2c-radius-lg;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+// Cognify Preview Auth Page Layout
+.ki2c-preview-auth-page {
+  min-height: 100vh;
+  background-color: var(--theme-bg);
+  font-family: $ki2c-font-family;
+  display: flex;
+  flex-direction: column;
+}
+
+.ki2c-preview-topbar {
+  background: var(--theme-elevation-50);
+  border-bottom: 1px solid var(--theme-border);
+  padding: 1rem 2rem;
+
+  .ki2c-preview-topbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ki2c-dot-red {
+    background: $ki2c-status-error !important;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.6) !important;
+  }
+}
+
+.ki2c-preview-auth-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+
+.ki2c-denied-card {
+  background: var(--theme-elevation-50);
+  border: 1px solid var(--theme-border);
+  border-radius: $ki2c-radius-lg;
+  padding: 3rem 2.5rem;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #EF4444 0%, #F59E0B 100%);
+  }
+
+  .ki2c-denied-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.725rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: $ki2c-status-error;
+    background: rgba(239, 68, 68, 0.08);
+    padding: 0.35rem 0.85rem;
+    border-radius: $ki2c-radius-pill;
+    margin-bottom: 1.5rem;
+
+    .ki2c-badge-icon-red {
+      font-size: 0.85rem;
+    }
+  }
+
+  .ki2c-denied-icon-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.1);
+    color: $ki2c-status-error;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .ki2c-denied-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--theme-text);
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.025em;
+  }
+
+  .ki2c-denied-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--theme-elevation-800);
+    margin: 0 0 2rem 0;
+
+    strong {
+      color: var(--theme-text);
+    }
+  }
+
+  .ki2c-denied-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+}
+
+// ==============================================================================
+// KMCT Crop Drawer Aspect Ratio Presets
+// ==============================================================================
+.kmct-aspect-ratio-selector {
+  background: var(--theme-elevation-50);
+  border: 1px solid var(--theme-elevation-150, rgba(0, 0, 0, 0.08));
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+
+  .kmct-aspect-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+
+    span {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--theme-elevation-600, #64748b);
+    }
+  }
+
+  .kmct-aspect-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    .kmct-aspect-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      border: 1px solid var(--theme-elevation-200, #cbd5e1);
+      background: var(--theme-elevation-0, #ffffff);
+      color: var(--theme-elevation-800, #1e293b);
+      cursor: pointer;
+      transition: all 0.15s ease-in-out;
+      outline: none;
+
+      &:hover {
+        background: var(--theme-elevation-100, #f1f5f9);
+        border-color: var(--theme-elevation-400, #94a3b8);
+      }
+
+      &:active {
+        transform: scale(0.97);
+      }
+    }
+  }
+}
+

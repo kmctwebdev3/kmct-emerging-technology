@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --primary: #5A2F43;
+  --secondary: #F2EEF0;
+
+  --text-dark: #222222;
+  --text-muted: #777777;
+
+  --brand-gradient: linear-gradient(90deg,
+      rgba(47, 25, 76, 0.85) 0%,
+      #b5476d 100%);
+
+  --text-gradient: linear-gradient(90deg,
+      #2f194c 0%,
+      #b5476d 68.75%,
+      rgba(251, 174, 23, 0.53) 100%);
+}
+
+@theme {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+
+  --color-dark: var(--text-dark);
+  --color-muted: var(--text-muted);
+
+  /* Gradients */
+  --background-image-brand-gradient: var(--brand-gradient);
+  --background-image-text-gradient: var(--text-gradient);
+
+  /* Fonts */
+  --font-noto-sans: "Noto Sans", sans-serif;
+  --font-plus-jakarta: "Plus Jakarta Sans", sans-serif;
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--text-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .rich-text {
+    @apply text-[15px] leading-relaxed text-muted;
+  }
+
+  .rich-text p {
+    @apply mb-4 last:mb-0;
+  }
+
+  .rich-text strong {
+    @apply font-bold text-dark;
+  }
+
+  .rich-text h1,
+  .rich-text h2,
+  .rich-text h3,
+  .rich-text h4 {
+    @apply font-bold text-primary mb-4 mt-8 first:mt-0;
+  }
+
+  .rich-text h1 {
+    @apply text-2xl md:text-3xl font-bold leading-tight;
+  }
+
+  .rich-text h2 {
+    @apply text-xl md:text-2xl font-bold leading-tight;
+  }
+
+  .rich-text h3 {
+    @apply text-lg md:text-xl font-bold leading-tight;
+  }
+
+  .rich-text h4 {
+    @apply text-base md:text-lg font-bold leading-tight;
+  }
+
+  .rich-text ul {
+    @apply list-disc list-inside mb-4 space-y-2;
+  }
+
+  .rich-text ol {
+    @apply list-decimal list-inside mb-4 space-y-2;
+  }
+
+  .rich-text a {
+    @apply text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary transition-all;
+  }
+
+  .rich-text blockquote {
+    @apply border-l-4 border-primary/20 pl-4 italic my-6 text-gray-600;
+  }
+
+  .rich-text img {
+    @apply max-h-[500px] w-full object-cover rounded-2xl shadow-sm my-8;
+  }
+}
+
+/* Animations */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes image-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@theme {
+  --animate-marquee: marquee var(--duration, 30s) linear infinite;
+  --animate-marquee-reverse: marquee-reverse var(--duration, 30s) linear infinite;
+  --animate-image-shimmer: image-shimmer 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Utilities that aren't naturally represented by @theme */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reusable Custom Scrollbars */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(90, 47, 67, 0.4) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(90, 47, 67, 0.35);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(90, 47, 67, 0.7);
+}
+
+/* Light / Inverted Custom Scrollbar (for dark / maroon backgrounds) */
+.custom-scrollbar-light {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) rgba(255, 255, 255, 0.08);
+}
+
+.custom-scrollbar-light::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar-light::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar-light::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.35);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+.custom-scrollbar-light::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}

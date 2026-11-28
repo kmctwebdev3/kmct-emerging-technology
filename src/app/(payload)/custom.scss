@@ -1,0 +1,33 @@
+/* KI2C Admin Custom Styling Entrypoint */
+@import '../../admin/styles/admin.scss';
+
+
+/* Payload Admin Custom Styles - Live Preview Real Viewport Fix */
+
+.live-preview-window {
+  &__main {
+    overflow: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    padding: var(--base, 1rem) !important;
+  }
+
+  /* Prevent parent container width from shrinking the iframe's CSS viewport */
+  .live-preview-iframe,
+  iframe[id="live-preview-iframe"] {
+    max-width: none !important;
+    min-height: 100% !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3) !important;
+    border-radius: 8px !important;
+  }
+}
+
+.live-preview-window--has-breakpoint {
+
+  .live-preview-iframe,
+  iframe[id="live-preview-iframe"] {
+    max-width: none !important;
+    flex-shrink: 0 !important;
+  }
+}

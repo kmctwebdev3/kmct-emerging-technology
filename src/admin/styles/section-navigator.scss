@@ -1,0 +1,350 @@
+// ==============================================================================
+// Section Navigator Component Styles
+// Fully responsive for full screen and split-screen live preview editing
+// ==============================================================================
+
+.section-navigator {
+  margin-bottom: 1.75rem;
+
+  // ---------------------------------------------------------------------------
+  // Editing Mode Navigation Bar
+  // ---------------------------------------------------------------------------
+  &__editing-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem 1.125rem;
+    background-color: var(--theme-elevation-100, #181c24);
+    border: 1px solid var(--theme-elevation-200, #2a313d);
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+
+  &__top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  &__back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.875rem;
+    background-color: transparent;
+    // color: var(--theme-elevation-900, #ffffff);
+    border-radius: 6px;
+    border: 0px solid var(--theme-elevation-300, #3e4856);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    // transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    // &:hover {
+    //   background-color: var(--theme-elevation-300, #3e4856);
+    //   border-color: var(--theme-elevation-400, #4f5b6d);
+    // }
+  }
+
+  &__current-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    background-color: var(--theme-elevation-150, #222834);
+    border-radius: 6px;
+    border: 1px solid var(--theme-elevation-250, #333d4d);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--theme-elevation-900, #ffffff);
+
+    .section-icon {
+      color: #6366f1;
+      font-size: 0.875rem;
+    }
+  }
+
+  &__quick-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    overflow-x: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--theme-elevation-150, #222834);
+  }
+
+  &__quick-label {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--theme-elevation-450, #64748b);
+    font-weight: 600;
+    margin-right: 0.25rem;
+    white-space: nowrap;
+  }
+
+  &__quick-btn {
+    padding: 0.3rem 0.625rem;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+    background-color: var(--theme-elevation-150, #222834);
+    color: var(--theme-elevation-650, #94a3b8);
+    border: 1px solid var(--theme-elevation-250, #333d4d);
+
+    &:hover {
+      background-color: var(--theme-elevation-200, #2a313d);
+      color: var(--theme-elevation-900, #ffffff);
+    }
+
+    &--active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border: 1px solid #4338ca;
+      font-weight: 600;
+
+      &:hover {
+        background-color: #4338ca;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Overview Directory View
+  // ---------------------------------------------------------------------------
+  &__overview {
+    margin-bottom: 2rem;
+  }
+
+  &__header {
+    margin-bottom: 1.125rem;
+  }
+
+  &__title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--theme-elevation-900, #ffffff);
+    margin: 0 0 0.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .header-icon {
+      color: #6366f1;
+    }
+  }
+
+  &__subtitle {
+    font-size: 0.8125rem;
+    color: var(--theme-elevation-500, #94a3b8);
+    margin: 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+
+    @media (max-width: 640px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    padding: 1.25rem;
+    background-color: var(--theme-elevation-100, #181c24);
+    border-radius: 10px;
+    border: 1px solid var(--theme-elevation-200, #2a313d);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    justifyContent: space-between;
+
+    &:hover {
+      border-color: #6366f1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+
+      .section-navigator__card-btn {
+        background-color: #4f46e5;
+        border-color: #4338ca;
+        color: #ffffff;
+      }
+    }
+  }
+
+  &__card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.625rem;
+  }
+
+  &__card-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--theme-elevation-900, #ffffff);
+  }
+
+  &__card-badge {
+    font-size: 0.6875rem;
+    color: var(--theme-elevation-400, #64748b);
+    font-family:$ki2c-font-jakarta;
+    padding: 0.125rem 0.375rem;
+    background-color: var(--theme-elevation-150, #222834);
+    border-radius: 4px;
+  }
+
+  &__card-desc {
+    font-size: 0.8125rem;
+    color: var(--theme-elevation-500, #94a3b8);
+    line-height: 1.45;
+    margin: 0 0 1.25rem 0;
+  }
+
+  &__card-btn {
+    width: 100%;
+    padding: 0.55rem 0.875rem;
+    background-color: var(--theme-elevation-200, #2a313d);
+    color: var(--theme-elevation-900, #ffffff);
+    border-radius: 6px;
+    border: 1px solid var(--theme-elevation-300, #3e4856);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Card Footer & Action Buttons
+  // ---------------------------------------------------------------------------
+  &__card-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--theme-elevation-150, #222834);
+  }
+
+  &__card-actions {
+    display: flex;
+    align-items: right;
+    gap: 0.375rem;
+  }
+
+  &__icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem;
+    border-radius: 5px;
+    background-color: var(--theme-elevation-150, #222834);
+    color: var(--theme-elevation-500, #94a3b8);
+    border: 1px solid var(--theme-elevation-250, #333d4d);
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background-color: var(--theme-elevation-200, #2a313d);
+      color: var(--theme-elevation-900, #ffffff);
+      border-color: var(--theme-elevation-300, #3e4856);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    &--delete {
+      &:hover:not(:disabled) {
+        background-color: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+        border-color: rgba(239, 68, 68, 0.3);
+      }
+    }
+  }
+
+  &__add-bar {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--theme-elevation-150, #222834);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  &__add-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--theme-elevation-450, #64748b);
+  }
+
+  &__add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    background-color: var(--theme-elevation-150, #222834);
+    color: #818cf8;
+    border: 1px solid var(--theme-elevation-250, #333d4d);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4338ca;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Hide default Payload Blocks field chrome in Custom Page Workspace
+// ---------------------------------------------------------------------------
+.custom-layout-blocks-field {
+  margin-top: 0 !important;
+
+  > .field-label,
+  > .field-description,
+  > .blocks-field__header,
+  .blocks-field__header,
+  .blocks-field__actions-menu,
+  .blocks-field__header-actions,
+  .blocks-field__row-header,
+  .blocks-field__drag,
+  .blocks-field__block-name,
+  .blocks-field__row-controls,
+  .render-fields > .field-description {
+    display: none !important;
+  }
+
+  .blocks-field__row {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .blocks-field__row-fields {
+    padding: 0 !important;
+  }
+}
+

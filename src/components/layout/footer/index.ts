@@ -1,0 +1,6 @@
+export * from './FooterBrand'
+export * from './FooterCta'
+export * from './FooterNavSections'
+export * from './FooterSocials'
+export * from './FooterContact'
+export * from './FooterBottomBar'

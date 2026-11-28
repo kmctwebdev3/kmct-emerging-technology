@@ -1,0 +1,7 @@
+export { default as AcademicProgramOverviewSection } from './AcademicProgramOverviewSection'
+export { default as AcademicProgramDimensionsSection } from './AcademicProgramDimensionsSection'
+export { default as AcademicProgramOutcomesSection } from './AcademicProgramOutcomesSection'
+export { default as AcademicProgramCurriculumSection } from './AcademicProgramCurriculumSection'
+export { default as AcademicProgramSyllabusSection } from './AcademicProgramSyllabusSection'
+export { default as AcademicProgramRecruitersSection } from './AcademicProgramRecruitersSection'
+export { default as AcademicProgramCTASection } from './AcademicProgramCTASection'

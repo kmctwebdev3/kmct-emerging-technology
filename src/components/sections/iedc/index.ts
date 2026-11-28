@@ -1,0 +1,6 @@
+export { default as IedcOverviewSection } from './IedcOverviewSection'
+export { default as IedcVisionMissionSection } from './IedcVisionMissionSection'
+export { default as IedcObjectivesSection } from './IedcObjectivesSection'
+export { default as IedcFacilitiesSection } from './IedcFacilitiesSection'
+export { default as IedcTeamSection } from './IedcTeamSection'
+export { default as IedcGallerySection } from './IedcGallerySection'

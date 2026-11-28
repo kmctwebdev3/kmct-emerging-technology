@@ -1,0 +1,6 @@
+export { default as AdmissionOverviewSection } from './AdmissionOverviewSection'
+export { default as AdmissionProcessSection } from './AdmissionProcessSection'
+export { default as AdmissionSeatMatrixSection } from './AdmissionSeatMatrixSection'
+export { default as AdmissionEligibilitySection } from './AdmissionEligibilitySection'
+export { default as AdmissionFAQSection } from './AdmissionFAQSection'
+export { default as AdmissionCTASection } from './AdmissionCTASection'
