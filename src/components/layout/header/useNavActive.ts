@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import type { HeaderNavigationItem } from "@/lib/globals/types";
 
-export const normalizePath = (path?: string) => {
+export const normalizePath = (path?: string | null) => {
     if (!path) return "";
     const clean = path.replace(/\/+$/, "");
     return clean === "" ? "/" : clean;

@@ -42,8 +42,8 @@ import { Icon as Icon_376fb29be9562ff6d148c6871730186a } from '../../../admin/co
 import { Logo as Logo_b362793c8e97b8e7a9aa31fc70978752 } from '../../../admin/components/Logo/Logo'
 import { DashboardWelcome as DashboardWelcome_708a580962b73a7723c1e7a432ddcb72 } from '../../../admin/components/Dashboard/DashboardWelcome'
 import { CropAspectEnhancer as CropAspectEnhancer_ead6d5f845b7c538aba59419dafdebbc } from '../../../admin/components/CropAspect/CropAspectEnhancer'
-import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -91,6 +91,6 @@ export const importMap = {
   "/admin/components/Logo/Logo#Logo": Logo_b362793c8e97b8e7a9aa31fc70978752,
   "/admin/components/Dashboard/DashboardWelcome#DashboardWelcome": DashboardWelcome_708a580962b73a7723c1e7a432ddcb72,
   "/admin/components/CropAspect/CropAspectEnhancer#CropAspectEnhancer": CropAspectEnhancer_ead6d5f845b7c538aba59419dafdebbc,
-  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

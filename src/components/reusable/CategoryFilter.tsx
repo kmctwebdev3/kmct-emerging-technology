@@ -29,19 +29,19 @@ export function CategoryFilter({
   const [isPending, startTransition] = useTransition();
   const inputRef = React.useRef<HTMLInputElement>(null);
 
-  const currentSearch = searchParams.get("search") || "";
+  const currentSearch = searchParams?.get("search") || "";
   const [searchValue, setSearchValue] = useState(currentSearch);
 
   // Sync from URL if input is not currently focused (e.g. Back/Forward navigation or Clear button)
   useEffect(() => {
-    const urlSearch = searchParams.get("search") || "";
+    const urlSearch = searchParams?.get("search") || "";
     if (typeof document !== "undefined" && document.activeElement !== inputRef.current) {
       setSearchValue(urlSearch);
     }
   }, [searchParams]);
 
   const updateSearch = React.useCallback((query: string) => {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() || "");
     const trimmed = query.trim();
 
     if (trimmed) {
@@ -61,7 +61,7 @@ export function CategoryFilter({
   // Debounced auto-search as user types (350ms)
   useEffect(() => {
     const trimmed = searchValue.trim();
-    const currentParam = (searchParams.get("search") || "").trim();
+    const currentParam = (searchParams?.get("search") || "").trim();
 
     if (trimmed === currentParam) return;
 
@@ -88,7 +88,7 @@ export function CategoryFilter({
     if (catSlug) {
       params.set("category", catSlug);
     }
-    const currentParamSearch = searchParams.get("search");
+    const currentParamSearch = searchParams?.get("search");
     if (currentParamSearch) {
       params.set("search", currentParamSearch);
     }

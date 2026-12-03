@@ -42,6 +42,11 @@ export interface HeaderFixtureData {
 export const headerFixture: HeaderFixtureData = {
   navigation: [
     {
+      label: 'Home',
+      linkType: 'external',
+      url: '/',
+    },
+    {
       label: 'About',
       linkType: 'internal',
       pageLookup: { slug: 'about', urlNamespace: 'none' },

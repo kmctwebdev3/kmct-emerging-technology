@@ -44,7 +44,13 @@ const SiteHeader = ({ data }: SiteHeaderProps) => {
         };
     }, [isMenuOpen]);
 
-    const navigation = data?.navigation ?? [];
+    const rawNavigation = data?.navigation ?? [];
+    const hasHome = rawNavigation.some(
+        (item) => item.label?.trim().toLowerCase() === "home" || item.href === "/"
+    );
+    const navigation = hasHome
+        ? rawNavigation
+        : [{ label: "Home", href: "/" }, ...rawNavigation];
     const primaryCTA = data?.primaryCTA;
     const utilityLinks = data?.utilityLinks;
     const accreditationBadge = data?.accreditationBadge;

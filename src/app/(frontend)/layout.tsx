@@ -39,9 +39,9 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: settings.siteName || 'KIIC - KMCT Innovation & Incubation Centre',
+    title: settings.siteName || 'KMCT College of Engineering',
     description:
-      'KMCT Innovation & Incubation Centre (KIIC) - Fostering Healthcare, Technology and Deep-Tech Startups',
+      'KMCT College of Engineering - Engineering the Future Through Knowledge & Innovation',
     icons: faviconUrl
       ? {
         icon: faviconUrl,

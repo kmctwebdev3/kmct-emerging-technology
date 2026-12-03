@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   images: {
     localPatterns: [
       {
+        pathname: '/**',
+      },
+      {
         pathname: '/api/media/file/**',
       },
       {
@@ -18,6 +21,11 @@ const nextConfig: NextConfig = {
       },
     ],
     remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+        pathname: '/**',
+      },
       {
         protocol: 'https',
         hostname: `${process.env.S3_BUCKET}.s3.${process.env.S3_REGION}.amazonaws.com`,

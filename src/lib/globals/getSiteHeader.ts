@@ -31,6 +31,9 @@ function resolveNavItem(
   if ((!href || href === '#') && (label.toLowerCase() === 'admission' || label.toLowerCase() === 'admissions')) {
     href = '/admission'
   }
+  if ((!href || href === '#') && label.toLowerCase() === 'home') {
+    href = '/'
+  }
 
 
   const children: HeaderNavigationItem[] = []
@@ -151,12 +154,16 @@ async function fetchSiteHeaderDirect(): Promise<SiteHeaderData> {
 }
 
 async function fetchCachedSiteHeader(): Promise<SiteHeaderData> {
+  if (process.env.NODE_ENV === 'development') {
+    return fetchSiteHeaderDirect()
+  }
+
   const cacheKey = ['global-site-header']
   try {
     const cachedQuery = unstable_cache(
       async () => fetchSiteHeaderDirect(),
       cacheKey,
-      { tags: [TAGS.siteHeader, TAGS.navigation] },
+      { tags: [TAGS.siteHeader, TAGS.navigation], revalidate: 60 },
     )
     return await cachedQuery()
   } catch (_cacheError) {
