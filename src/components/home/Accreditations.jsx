@@ -20,7 +20,7 @@ export default function Accreditations() {
 
         {/* Description */}
         <p className="text-muted text-sm md:text-base leading-relaxed max-w-3xl mx-auto mb-16 px-4">
-          KMCT College of Engineering and its departments are accredited and approved by AICTE (New Delhi) and affiliated to APJ Abdul Kalam Technological University (KTU), adhering to stringent quality frameworks.
+          KMCT Institute of Emerging Technology and Management and its departments are accredited and approved by AICTE (New Delhi) and affiliated to APJ Abdul Kalam Technological University (KTU), adhering to stringent quality frameworks.
         </p>
 
         {/* Logos Grid */}

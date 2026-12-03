@@ -42,7 +42,7 @@ export default function NewsEventsSection() {
               News & Events
             </Heading>
             <p className="text-white/80 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-              Stay updated with the latest campus news, upcoming events, academic highlights, and breakthrough research from KMCT College of Engineering.
+              Stay updated with the latest campus news, upcoming events, academic highlights, and breakthrough research from KMCT Institute of Emerging Technology and Management.
             </p>
           </div>
 

@@ -30,7 +30,7 @@ export default function Hero() {
               Innovation.
             </Heading>
             <p className="text-white/85 max-w-lg text-xs sm:text-sm md:text-base leading-relaxed">
-              KMCT College of Engineering provides a dynamic learning
+              KMCT Institute of Emerging Technology and Management provides a dynamic learning
               environment that blends academic excellence with industry
               exposure, research and innovation.
             </p>
