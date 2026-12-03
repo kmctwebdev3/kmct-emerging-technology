@@ -23,18 +23,18 @@ export function DesktopNav({ navigation, primaryCTA, isScrolled }: DesktopNavPro
                 }`}
         >
             <div
-                className={`mx-auto transition-all duration-500 xl:px-12 lg:px-20 ease-[cubic-bezier(0.25,1,0.5,1)] ${isScrolled ? "max-w-full w-full" : "w-full max-w-none"
+                className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] w-full ${isScrolled ? "max-w-full px-0 xl:px-8" : "max-w-none"
                     }`}
             >
                 <Container
-                    className={`backdrop-blur-md flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${isScrolled
-                        ? "bg-primary h-16 rounded-2xl px-6 shadow-xl"
-                        : "bg-transparent min-h-16 rounded-none px-8 lg:px-12"
+                    className={`backdrop-blur-md flex items-center justify-between gap-4 transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${isScrolled
+                        ? "bg-primary h-14 2xl:h-16 rounded-2xl px-6 shadow-xl"
+                        : "bg-transparent min-h-14 2xl:min-h-16 rounded-none px-4 sm:px-6 md:px-10 lg:px-16 xl:px-20"
                         }`}
                 >
                     {/* Desktop Navigation Links */}
                     <nav
-                        className={`hidden xl:flex items-center transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${isScrolled ? "gap-5 2xl:gap-6" : "gap-6 2xl:gap-8"
+                        className={`hidden xl:flex min-w-0 items-center transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${isScrolled ? "gap-4 2xl:gap-6" : "gap-5 2xl:gap-7"
                             }`}
                         aria-label="Main navigation"
                     >
@@ -58,7 +58,7 @@ export function DesktopNav({ navigation, primaryCTA, isScrolled }: DesktopNavPro
                                                 aria-current={
                                                     isActive ? "page" : undefined
                                                 }
-                                                className={`relative flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-white transition-all duration-300 ${isScrolled ? "py-1" : "py-1.5"
+                                                className={`relative flex items-center gap-1 whitespace-nowrap text-[13px] 2xl:text-sm font-medium text-white transition-all duration-300 ${isScrolled ? "py-1" : "py-1.5"
                                                     } ${isActive
                                                         ? "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-white after:rounded-full"
                                                         : "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-white after:rounded-full after:transition-all after:duration-300 hover:after:w-full"
@@ -72,7 +72,7 @@ export function DesktopNav({ navigation, primaryCTA, isScrolled }: DesktopNavPro
                                         ) : (
                                             <button
                                                 type="button"
-                                                className={`relative flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-white transition-all duration-300 cursor-pointer ${isScrolled ? "py-1" : "py-1.5"
+                                                className={`relative flex items-center gap-1 whitespace-nowrap text-[13px] 2xl:text-sm font-medium text-white transition-all duration-300 cursor-pointer ${isScrolled ? "py-1" : "py-1.5"
                                                     } ${isActive
                                                         ? "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-white after:rounded-full"
                                                         : "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-white after:rounded-full after:transition-all after:duration-300 hover:after:w-full"
@@ -87,7 +87,7 @@ export function DesktopNav({ navigation, primaryCTA, isScrolled }: DesktopNavPro
 
                                         {/* Dropdown Menu */}
                                         {hasChildren && (
-                                            <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 translate-y-1 transition-all duration-200 ease-out group-hover:visible group-hover:opacity-100 group-hover:translate-y-0">
+                                            <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 translate-y-1 transition-all duration-200 ease-out group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0">
                                                 <div className="min-w-[220px] rounded-xl bg-white p-2 shadow-xl ring-1 ring-black/5">
                                                     {link.children!.map(
                                                         (child, childIndex) => {
@@ -108,7 +108,7 @@ export function DesktopNav({ navigation, primaryCTA, isScrolled }: DesktopNavPro
                                                                                         : undefined
                                                                                 }
                                                                                 className={`flex items-center justify-between gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${isChildLinkActive
-                                                                                    ? "bg-primary-light text-primary font-semibold"
+                                                                                    ? "bg-secondary text-primary font-semibold"
                                                                                     : "text-gray-700 hover:bg-gray-50 hover:text-primary"
                                                                                     }`}
                                                                             >
@@ -119,7 +119,7 @@ export function DesktopNav({ navigation, primaryCTA, isScrolled }: DesktopNavPro
                                                                             <button
                                                                                 type="button"
                                                                                 className={`w-full flex items-center justify-between gap-3 text-left rounded-lg px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer ${isChildLinkActive
-                                                                                    ? "bg-primary-light text-primary font-semibold"
+                                                                                    ? "bg-secondary text-primary font-semibold"
                                                                                     : "text-gray-700 hover:bg-gray-50 hover:text-primary"
                                                                                     }`}
                                                                             >
@@ -129,7 +129,7 @@ export function DesktopNav({ navigation, primaryCTA, isScrolled }: DesktopNavPro
                                                                         )}
 
                                                                         {/* Level-2 Flyout Submenu */}
-                                                                        <div className="invisible absolute left-full top-0 z-50 pl-2 opacity-0 -translate-x-1 transition-all duration-200 ease-out group-hover/sub:visible group-hover/sub:opacity-100 group-hover/sub:translate-x-0">
+                                                                        <div className="invisible absolute left-full top-0 z-50 pl-2 opacity-0 -translate-x-1 transition-all duration-200 ease-out group-hover/sub:visible group-hover/sub:opacity-100 group-hover/sub:translate-x-0 group-focus-within/sub:visible group-focus-within/sub:opacity-100 group-focus-within/sub:translate-x-0">
                                                                             <div className="min-w-[220px] rounded-xl bg-white p-2 shadow-xl ring-1 ring-black/5">
                                                                                 {child.children!.map((subChild, subIndex) => {
                                                                                     const isSubActive = isChildActive(subChild.href, subChildHrefs);
@@ -144,7 +144,7 @@ export function DesktopNav({ navigation, primaryCTA, isScrolled }: DesktopNavPro
                                                                                                     : undefined
                                                                                             }
                                                                                             className={`block rounded-lg px-4 py-2 text-sm font-medium transition-colors ${isSubActive
-                                                                                                ? "bg-primary-light text-primary font-semibold"
+                                                                                                ? "bg-secondary text-primary font-semibold"
                                                                                                 : "text-gray-700 hover:bg-gray-50 hover:text-primary"
                                                                                                 }`}
                                                                                         >
@@ -170,7 +170,7 @@ export function DesktopNav({ navigation, primaryCTA, isScrolled }: DesktopNavPro
                                                                             : undefined
                                                                     }
                                                                     className={`block rounded-lg px-4 py-2 text-sm font-medium transition-colors ${isChildLinkActive
-                                                                        ? "bg-primary-light text-primary font-semibold"
+                                                                        ? "bg-secondary text-primary font-semibold"
                                                                         : "text-gray-700 hover:bg-gray-50 hover:text-primary"
                                                                         }`}
                                                                 >
@@ -197,7 +197,7 @@ export function DesktopNav({ navigation, primaryCTA, isScrolled }: DesktopNavPro
                                             : undefined
                                     }
                                     aria-current={isActive ? "page" : undefined}
-                                    className={`relative whitespace-nowrap text-sm font-medium text-white transition-all duration-300 ${isScrolled ? "py-1" : "py-1.5"
+                                    className={`relative whitespace-nowrap text-[13px] 2xl:text-sm font-medium text-white transition-all duration-300 ${isScrolled ? "py-1" : "py-1.5"
                                         } ${isActive
                                             ? "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-white after:rounded-full"
                                             : "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-white after:rounded-full after:transition-all after:duration-300 hover:after:w-full"

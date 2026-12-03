@@ -34,13 +34,33 @@ const SiteHeader = ({ data }: SiteHeaderProps) => {
     }, []);
 
     useEffect(() => {
-        if (isMenuOpen) {
-            document.body.style.overflow = "hidden";
-        } else {
+        if (!isMenuOpen) {
             document.body.style.overflow = "";
+            return;
         }
+
+        document.body.style.overflow = "hidden";
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setIsMenuOpen(false);
+            }
+        };
+
+        const mediaQuery = window.matchMedia("(min-width: 1280px)");
+        const handleBreakpointChange = (event: MediaQueryListEvent) => {
+            if (event.matches) {
+                setIsMenuOpen(false);
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        mediaQuery.addEventListener("change", handleBreakpointChange);
+
         return () => {
             document.body.style.overflow = "";
+            window.removeEventListener("keydown", handleKeyDown);
+            mediaQuery.removeEventListener("change", handleBreakpointChange);
         };
     }, [isMenuOpen]);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HiX, HiChevronDown } from "react-icons/hi";
@@ -21,7 +21,7 @@ interface MobileNavProps {
     navigation: HeaderNavigationItem[];
     primaryCTA?: HeaderPrimaryCTA;
     utilityLinks?: HeaderUtilityLink[];
-    logoSrc: any;
+    logoSrc: string | StaticImageData;
     logoAlt: string;
     isStringLogo: boolean;
 }
@@ -61,20 +61,23 @@ export function MobileNav({
 
             {/* Off-canvas Drawer Panel */}
             <div
-                className={`fixed inset-y-0 right-0 z-[100] w-full max-w-sm bg-white shadow-2xl transition-transform duration-300 ease-out xl:hidden flex flex-col ${isOpen ? "translate-x-0" : "translate-x-full"
+                id="mobile-navigation-drawer"
+                className={`fixed inset-y-0 right-0 z-[100] w-full max-w-sm bg-white shadow-2xl transition-transform duration-300 ease-out xl:hidden flex flex-col ${isOpen ? "translate-x-0" : "translate-x-full pointer-events-none"
                     }`}
                 role="dialog"
                 aria-modal="true"
+                aria-hidden={!isOpen}
                 aria-label="Mobile Navigation"
             >
                 {/* Header of mobile menu */}
-                <div className="flex items-center justify-between px-6 py-1 border-b border-gray-100 bg-white/90 backdrop-blur-md">
-                    <Link href="/" onClick={onClose} className="inline-block">
+                <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-2.5 border-b border-gray-200 bg-white/95 backdrop-blur-md">
+                    <Link href="/" onClick={onClose} className="inline-block min-w-0 max-w-[280px] flex-1">
                         <Image
                             src={logoSrc}
                             alt={logoAlt}
-                            {...(isStringLogo ? { width: 300, height: 90 } : {})}
-                            className="h-12 w-auto object-contain max-w-[200px]"
+                            {...(isStringLogo ? { width: 371, height: 47 } : {})}
+                            sizes="280px"
+                            className="h-10 sm:h-11 w-auto max-w-full object-contain object-left"
                             priority
                         />
                     </Link>
@@ -83,7 +86,7 @@ export function MobileNav({
                         size="iconSm"
                         onClick={onClose}
                         aria-label="Close navigation menu"
-                        className="rounded-full bg-gray-100 hover:bg-primary-light hover:text-primary text-muted transition-colors p-2"
+                        className="shrink-0 rounded-full bg-gray-100 hover:bg-secondary hover:text-primary text-muted transition-colors p-2"
                     >
                         <HiX className="h-5 w-5" />
                     </Button>
@@ -103,7 +106,7 @@ export function MobileNav({
                                     onClick={onClose}
                                     className={`px-3 py-1 rounded-md font-semibold transition-colors whitespace-nowrap ${isActive
                                         ? "bg-primary text-white"
-                                        : "bg-white border border-gray-200 text-primary hover:bg-primary-light"
+                                        : "bg-white border border-gray-200 text-primary hover:bg-secondary"
                                         }`}
                                 >
                                     {item.label}
@@ -131,7 +134,7 @@ export function MobileNav({
                                         delay={indenx * 0.06}
                                         duration={0.5}
                                         trigger="mount"
-                                        className={`flex flex-col rounded-xl transition-all duration-200 ${isActive ? "bg-primary-light/30" : ""
+                                        className={`flex flex-col rounded-xl transition-all duration-200 ${isActive ? "bg-secondary/60" : ""
                                             }`}
                                     >
                                         <div className="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-gray-50 transition-colors group">
@@ -184,7 +187,7 @@ export function MobileNav({
                                         {/* Mobile Submenu (Accordion) */}
                                         {hasChildren && (
                                             <div
-                                                className={`overflow-hidden transition-all duration-300 ease-in-out flex flex-col gap-0 pl-4 ml-4 border-l-2 border-primary-light ${isExpanded
+                                                className={`overflow-hidden transition-all duration-300 ease-in-out flex flex-col gap-0 pl-4 ml-4 border-l-2 border-primary/20 ${isExpanded
                                                     ? "max-h-[1000px] opacity-100 my-1.5 pb-1"
                                                     : "max-h-0 opacity-0 my-0 py-0"
                                                     }`}
@@ -207,7 +210,7 @@ export function MobileNav({
                                                                             rel={child.target === "_blank" ? "noopener noreferrer" : undefined}
                                                                             onClick={onClose}
                                                                             className={`flex-1 px-3 py-2 text-sm font-medium rounded-lg transition-all ${isChildLinkActive
-                                                                                ? "bg-primary-light text-primary font-semibold"
+                                                                                ? "bg-secondary text-primary font-semibold"
                                                                                 : "text-gray-700 hover:bg-gray-100/80 hover:text-primary"
                                                                                 }`}
                                                                         >
@@ -259,7 +262,7 @@ export function MobileNav({
                                                                                 rel={subChild.target === "_blank" ? "noopener noreferrer" : undefined}
                                                                                 onClick={onClose}
                                                                                 className={`block px-3 py-1.5 text-xs font-medium rounded-lg transition-all ${isSubActive
-                                                                                    ? "bg-primary-light text-primary font-semibold"
+                                                                                    ? "bg-secondary text-primary font-semibold"
                                                                                     : "text-muted hover:bg-gray-100/80 hover:text-primary"
                                                                                     }`}
                                                                             >
@@ -284,7 +287,7 @@ export function MobileNav({
                                                             }
                                                             onClick={onClose}
                                                             className={`block px-3 py-2 text-sm font-medium rounded-lg transition-all ${isChildLinkActive
-                                                                ? "bg-primary-light text-primary font-semibold"
+                                                                ? "bg-secondary text-primary font-semibold"
                                                                 : "text-muted hover:bg-gray-100/80 hover:text-primary"
                                                                 }`}
                                                         >
