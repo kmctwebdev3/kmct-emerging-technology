@@ -1,8 +1,6 @@
-import { Resend } from 'resend';
+import { getResendClient } from './resend';
 import { escapeHtml } from '@/lib/utils/escapeHtml';
 import type { GrievanceFormData } from '@/lib/validations/grievance.schema';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 function createGrievanceEmailTemplate(data: GrievanceFormData) {
   const safeName = escapeHtml(data.name);
@@ -125,9 +123,10 @@ function createGrievanceEmailTemplate(data: GrievanceFormData) {
 }
 
 export async function sendGrievanceEmail(data: GrievanceFormData) {
+  const resend = getResendClient();
   const recipientEmail =
-    process.env.GRIEVANCE_RECIPIENT ||
-    process.env.CONTACT_FORM_RECIPIENT ||
+    process.env.GRIEVANCE_RECIPIENT?.trim() ||
+    process.env.CONTACT_FORM_RECIPIENT?.trim() ||
     'sgc@kmctceet.org';
   const ref = data.referenceNumber || 'GRV';
   const cellNames = (data.cellLabels && data.cellLabels.length > 0)

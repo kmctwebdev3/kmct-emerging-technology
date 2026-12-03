@@ -1,8 +1,6 @@
-import { Resend } from 'resend';
+import { getResendClient } from './resend';
 import { escapeHtml } from '@/lib/utils/escapeHtml';
 import type { ContactFormData } from '@/lib/validations/contact.schema';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 function createContactEmailTemplate(data: ContactFormData) {
   const safeName = escapeHtml(data.name);
@@ -44,7 +42,8 @@ function createContactEmailTemplate(data: ContactFormData) {
 }
 
 export async function sendContactEmail(data: ContactFormData) {
-  const recipientEmail = process.env.CONTACT_FORM_RECIPIENT || 'info@kiic.kmct.edu.in';
+  const resend = getResendClient();
+  const recipientEmail = process.env.CONTACT_FORM_RECIPIENT?.trim() || 'info@kiic.kmct.edu.in';
 
   return resend.emails.send({
     from: 'KIIC Contact Form <onboarding@resend.dev>', // Change to verified domain in production
